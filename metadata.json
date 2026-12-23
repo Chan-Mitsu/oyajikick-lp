@@ -1,0 +1,6 @@
+{
+  "name": "オヤジキック｜OYAJI KICK",
+  "description": "格闘技イベント「オヤジキック」公式プロモーションLP。試合ハイライト動画を中心に、大会概要・出場選手・観戦案内を掲載。",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
