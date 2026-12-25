@@ -5,7 +5,9 @@ import {
   getYouTubeEmbedUrl,
   getYouTubeWatchUrl,
   hasText,
+  isActiveHref,
 } from '../data/event';
+import { SocialLinksRow } from './EventSections';
 
 interface HighlightSectionProps {
   isOpen: boolean;
@@ -154,6 +156,16 @@ export function HighlightSection({ isOpen, onOpen, onClose }: HighlightSectionPr
           </button>
         )}
       </div>
+
+      {/* ハイライト直下：公式SNSリンクボタン */}
+      {EVENT_DATA.socialLinks.some((item) => isActiveHref(item.href)) && (
+        <div className="mt-7 flex flex-col gap-3 border-t border-[#F5F1EC]/15 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="text-xs font-bold tracking-[0.12em] text-[#C9BFB5]">
+            SNS・最新情報
+          </p>
+          <SocialLinksRow />
+        </div>
+      )}
     </section>
   );
 }

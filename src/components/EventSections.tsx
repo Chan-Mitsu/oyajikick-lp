@@ -5,7 +5,61 @@ import {
   getYouTubeWatchUrl,
   hasText,
   isActiveHref,
+  type SocialLinkItem,
 } from '../data/event';
+
+function SocialIcon({ id }: { id: SocialLinkItem['id'] }) {
+  switch (id) {
+    case 'facebook':
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
+          <path d="M22 12.06C22 6.5 17.52 2 12 2S2 6.5 2 12.06c0 5.02 3.66 9.18 8.44 9.94v-7.03H7.9v-2.91h2.54V9.85c0-2.52 1.49-3.91 3.78-3.91 1.09 0 2.24.2 2.24.2v2.47h-1.26c-1.24 0-1.63.78-1.63 1.57v1.88h2.78l-.44 2.91h-2.34V22c4.78-.76 8.43-4.92 8.43-9.94Z" />
+        </svg>
+      );
+    case 'threads':
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
+          <path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221Z" />
+        </svg>
+      );
+    case 'x':
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
+          <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117Z" />
+        </svg>
+      );
+    case 'instagram':
+      return (
+        <svg viewBox="0 0 24 24" className="h-4 w-4 shrink-0 fill-current" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069ZM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0Zm0 5.838a6.162 6.162 0 1 0 0 12.324 6.162 6.162 0 0 0 0-12.324ZM12 16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.406-11.845a1.44 1.44 0 1 0 0 2.881 1.44 1.44 0 0 0 0-2.881Z" />
+        </svg>
+      );
+  }
+}
+
+export function SocialLinksRow({ className = '' }: { className?: string }) {
+  const links = EVENT_DATA.socialLinks.filter((item) => isActiveHref(item.href));
+  if (links.length === 0) return null;
+
+  return (
+    <div className={`flex flex-wrap items-center gap-3 ${className}`}>
+      {links.map((social) => (
+        <a
+          key={social.id}
+          href={social.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${social.label}（${social.handle}）を新しいタブで開く`}
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-sm border border-[#F5F1EC]/20 bg-[#130C08] px-4 py-2 text-sm font-medium text-[#F5F1EC] transition-colors duration-200 hover:border-[#D01E1E] hover:bg-[#1e120c] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5F1EC]"
+        >
+          <SocialIcon id={social.id} />
+          <span className="whitespace-nowrap">{social.label}</span>
+          <ExternalLink className="h-3.5 w-3.5 shrink-0 text-[#C9BFB5]" aria-hidden="true" />
+        </a>
+      ))}
+    </div>
+  );
+}
 
 /** 3. オヤジキックとは（厳密に3行） */
 export function AboutSection() {
@@ -211,7 +265,7 @@ export function CtaSection() {
                 className={`flex min-h-[112px] flex-col justify-between rounded-sm border p-5 transition-colors duration-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#F5F1EC] ${
                   isPrimary
                     ? 'border-[#D01E1E] bg-[#D01E1E] text-[#F5F1EC] hover:bg-[#b21717]'
-                    : 'border-[#F5F1EC]/25 bg-[#130C08] text-[#F5F1EC] hover:border-[#D01E1E] hover:bg-[#1a100a]'
+                    : 'border-[#D01E1E]/75 bg-[#180E09] text-[#F5F1EC] hover:border-[#D01E1E] hover:bg-[#22130c]'
                 }`}
               >
                 <div>
@@ -231,6 +285,13 @@ export function CtaSection() {
                     </span>
                   )}
                 </div>
+                <span
+                  className={`mt-4 block text-xs font-bold tracking-[0.08em] ${
+                    isPrimary ? 'text-[#F5F1EC]' : 'text-[#F5F1EC]/90'
+                  }`}
+                >
+                  {action.id === 'access' ? 'Googleマップで開く' : '開く'}
+                </span>
               </a>
             );
           }
@@ -252,7 +313,7 @@ export function CtaSection() {
                 )}
               </div>
               <p className="mt-4 text-xs font-bold tracking-[0.08em] text-[#C9BFB5]">
-                無効・{action.pendingLabel}
+                {action.pendingLabel}
               </p>
             </div>
           );

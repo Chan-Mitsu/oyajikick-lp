@@ -18,6 +18,7 @@ export default function App() {
   const [isPlayerOpen, setIsPlayerOpen] = useState(false);
 
   const ended = useMemo(() => isEventEnded(), []);
+  const hasFighters = EVENT_DATA.fighters.items.some((fighter) => hasText(fighter.name));
   const hasSchedule = EVENT_DATA.schedule.items.some(
     (item) => hasText(item.time) || hasText(item.title)
   );
@@ -67,12 +68,14 @@ export default function App() {
             >
               大会概要
             </a>
-            <a
-              href="#fighters"
-              className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap transition-colors hover:text-[#F5F1EC]"
-            >
-              出場選手
-            </a>
+            {hasFighters && (
+              <a
+                href="#fighters"
+                className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap transition-colors hover:text-[#F5F1EC]"
+              >
+                出場選手
+              </a>
+            )}
             <a
               href="#faq"
               className="inline-flex min-h-[44px] shrink-0 items-center whitespace-nowrap transition-colors hover:text-[#F5F1EC]"
@@ -111,8 +114,12 @@ export default function App() {
         <RedSectionDivider />
         <OverviewSection />
 
-        <RedSectionDivider />
-        <FightersSection />
+        {hasFighters && (
+          <>
+            <RedSectionDivider />
+            <FightersSection />
+          </>
+        )}
 
         {hasSchedule && (
           <>

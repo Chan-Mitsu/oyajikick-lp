@@ -44,22 +44,29 @@ export interface FaqItem {
   answer: string;
 }
 
+export interface SocialLinkItem {
+  id: 'facebook' | 'threads' | 'x' | 'instagram';
+  label: string;
+  handle: string;
+  href: string;
+}
+
 export const EVENT_DATA = {
   // 基本ブランド情報
   kicker: 'オヤジの本気を、見せる。',
   titleJa: 'オヤジキック',
   titleEn: 'OYAJI KICK',
+  eventSubtitle: 'マーシャルワールドpresents 第16回オヤジキック 関東大会',
   seasonLabel: 'SEASON',
   ruleShort: '1分30秒 × 2R',
 
   // 開催日（UIには「5.24」のみ表示。年はここで管理し、過去日なら「終了しました」を表示）
   date: {
-    // TODO: 今年の5.24は終了済みの扱い。次回開催年が決まったら更新する（例: 2027）
     year: 2026,
     month: 5,
     day: 24,
     display: '5.24',
-    endedLabel: '終了しました',
+    endedLabel: '終了しました（ゴールドジム 大森店にて開催）',
   },
 
   // 添付ポスター画像（差し替える場合は /hero.jpg 等へ変更。読込失敗時は暗いグラデーションに切替）
@@ -90,24 +97,45 @@ export const EVENT_DATA = {
   // 大会概要（値が空の項目は行ごと画面に表示しない）
   overview: [
     {
+      id: 'eventName',
+      label: '大会名',
+      value: 'マーシャルワールドpresents 第16回オヤジキック 関東大会',
+    },
+    {
+      id: 'organizer',
+      label: '主催',
+      value: 'オヤジ・オナゴキック',
+    },
+    {
       id: 'date',
       label: '開催日',
-      value: '5.24（TODO: 開場・開始時刻を確定後に記入）',
+      value: '5.24（日）（終了しました）',
     },
     {
       id: 'venue',
       label: '会場',
-      value: 'TODO: 会場名・住所・最寄り駅を記入',
+      value: 'ゴールドジム 大森店',
+    },
+    {
+      id: 'address',
+      label: '住所',
+      value: '〒143-0023 東京都大田区山王２丁目４−１ 7F 大森駅前ビル',
+    },
+    {
+      id: 'access',
+      label: '交通',
+      value: 'JR京浜東北線『大森駅』西口より徒歩1分',
     },
     {
       id: 'rule',
       label: 'ルール',
-      value: '1分30秒 × 2R（TODO: 階級・防具・判定基準などの詳細を記入）',
+      value: '1分30秒 × 2R',
     },
     {
       id: 'admission',
       label: '観戦方法',
-      value: 'TODO: チケット種別・当日券の有無・料金を記入',
+      // 終了済みかつ未提供のため空文字にして行ごと非表示にする
+      value: '',
     },
     {
       id: 'entry',
@@ -117,36 +145,13 @@ export const EVENT_DATA = {
     },
   ] as EventOverviewItem[],
 
-  // 出場選手（顔写真なし。名前と一言コメントのみ。実在選手は確認できていないためTODOで仮置き）
+  // 出場選手（終了済みかつ実在のカード情報が未提供のため空配列にしてセクションごと非表示）
+  // 確定した選手一覧を掲載する場合は以下のような要素を追加する:
+  // { id: 'fighter-1', name: '選手名', comment: '一言コメント', cornerLabel: '' }
   fighters: {
     sectionTitle: '出場選手',
-    lead: 'カード詳細は確定次第、順次公開します。',
-    items: [
-      {
-        id: 'fighter-1',
-        name: 'TODO: 出場選手名 A',
-        comment: 'TODO: 選手の一言コメントを入力',
-        cornerLabel: '',
-      },
-      {
-        id: 'fighter-2',
-        name: 'TODO: 出場選手名 B',
-        comment: 'TODO: 選手の一言コメントを入力',
-        cornerLabel: '',
-      },
-      {
-        id: 'fighter-3',
-        name: 'TODO: 出場選手名 C',
-        comment: 'TODO: 選手の一言コメントを入力',
-        cornerLabel: '',
-      },
-      {
-        id: 'fighter-4',
-        name: 'TODO: 出場選手名 D',
-        comment: 'TODO: 選手の一言コメントを入力',
-        cornerLabel: '',
-      },
-    ] as FighterEntry[],
+    lead: '本大会の出場選手一覧です。',
+    items: [] as FighterEntry[],
   },
 
   // 当日の流れ（未確定のため空配列。空のときはセクションごと非表示になる）
@@ -157,39 +162,39 @@ export const EVENT_DATA = {
     items: [] as ScheduleItem[],
   },
 
-  // 参加・観戦CTA（href が空または "TODO:" 始まりのものは無効表示）
+  // 大会案内・会場情報（終了済みのためチケット・エントリーは受付終了として無効表示）
   cta: {
-    sectionTitle: '参加・観戦案内',
-    lead: 'リンク確定後、こちらからお手続き・アクセス確認ができます。',
+    sectionTitle: '大会案内・会場情報',
+    lead: '本大会は終了しました。会場の所在地とアクセスをご確認いただけます。',
     actions: [
       {
         id: 'tickets',
         label: 'チケット',
-        description: '観戦チケットの案内・購入ページ',
+        description: '本大会の観戦チケット案内は終了しました',
         href: '',
-        pendingLabel: 'リンク準備中',
+        pendingLabel: '受付終了',
         external: true,
       },
       {
         id: 'entry',
         label: 'エントリー',
-        description: '選手出場エントリーの案内・申込ページ',
+        description: '本大会の選手エントリーは終了しました',
         href: '',
-        pendingLabel: 'リンク準備中',
+        pendingLabel: '受付終了',
         external: true,
       },
       {
         id: 'access',
         label: '会場アクセス',
-        description: '会場地図・最寄り駅からのルート案内',
-        href: '',
-        pendingLabel: 'リンク準備中',
+        description: 'ゴールドジム 大森店（大森駅西口より徒歩1分）',
+        href: 'https://www.google.com/maps/search/?api=1&query=%E3%82%B4%E3%83%BC%E3%83%AB%E3%83%89%E3%82%B8%E3%83%A0%20%E5%A4%A7%E6%A3%AE%E5%BA%97%20%E6%9D%B1%E4%BA%AC%E9%83%BD%E5%A4%A7%E7%94%B0%E5%8C%BA%E5%B1%B1%E7%8E%8B%EF%BC%92%E4%B8%81%E7%9B%AE%EF%BC%94%E2%88%92%EF%BC%91',
+        pendingLabel: '受付終了',
         external: true,
       },
     ] as ActionLinkItem[],
   },
 
-  // よくある質問（4つ）
+  // よくある質問（4つ・終了済みアーカイブ向けに最適化）
   faq: {
     sectionTitle: 'よくある質問',
     items: [
@@ -197,33 +202,55 @@ export const EVENT_DATA = {
         id: 'belongings',
         question: '観戦の持ち物は必要ですか？',
         answer:
-          '動きやすい服装と飲み物があると安心です。TODO: 土足可否（内履きの要否）や飲食物の持ち込みルールが確定したら追記します。',
+          '本大会は終了しました。次回大会をご観戦の際は、動きやすい服装と飲み物をご用意のうえ、内履きの要否や飲食ルールなどは主催者（オヤジ・オナゴキック）の最新案内をご確認ください。',
       },
       {
         id: 'photo',
         question: '試合の撮影やSNS投稿はできますか？',
         answer:
-          'TODO: 写真・動画撮影の可否、フラッシュ禁止の有無、SNS公開ルールを主催方針に合わせて記入してください。',
+          '撮影やSNS投稿の可否・マナーは大会ごとに定められています。ご観戦・ご参加の際は、各大会のルールおよび主催者・スタッフの案内に従ってください。',
       },
       {
         id: 'beginner',
         question: '格闘技の観戦が初めてでも大丈夫ですか？',
         answer:
-          'はい、初めての方にも見やすい1分30秒 × 2Rの試合進行です。観戦エリアや応援マナーについては当日の案内に従ってください。',
+          'はい、初めての方にも見やすい1分30秒 × 2Rの試合形式です。本大会の雰囲気は、ページ上部のハイライト動画からご覧いただけます。',
       },
       {
         id: 'rain',
         question: '雨天のときは開催されますか？',
         answer:
-          'TODO: 屋内会場のため通常開催／屋外会場のため順延など、天候時の開催方針と告知手段を記入してください。',
+          '本大会の会場（ゴールドジム 大森店）は屋内施設です。今後開催される大会の天候時の対応については、各大会の開催要項と主催者の案内をご確認ください。',
       },
     ] as FaqItem[],
   },
 
+  // 公式SNSリンク（ちゃんみつチャンネル）
+  socialLinks: [
+    {
+      id: 'instagram',
+      label: 'Instagram',
+      handle: '@i_am_chan_mitsu',
+      href: 'https://www.instagram.com/i_am_chan_mitsu/',
+    },
+    {
+      id: 'threads',
+      label: 'Threads',
+      handle: '@i_am_chan_mitsu',
+      href: 'https://www.threads.com/@i_am_chan_mitsu',
+    },
+    {
+      id: 'x',
+      label: 'X',
+      handle: '@chan_mitsu_ch',
+      href: 'https://x.com/chan_mitsu_ch',
+    },
+  ] as SocialLinkItem[],
+
   // フッター
   footer: {
-    organizerName: 'TODO: 主催者名（団体・運営事務局名）を記入',
-    copyrightText: '© 2026 TODO: 主催者名',
+    organizerName: 'オヤジ・オナゴキック',
+    copyrightText: '© 2026 ちゃんみつチャンネル',
     safetyNotice:
       '会場内では大会ルールおよび主催者・スタッフの指示に従ってください。安全かつ気持ちよい競技観戦へのご協力をお願いいたします。',
   },

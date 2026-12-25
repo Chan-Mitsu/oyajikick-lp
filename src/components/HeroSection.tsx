@@ -65,6 +65,12 @@ export function HeroSection({ ended, onPlayHighlight }: HeroSectionProps) {
           </span>
         </h1>
 
+        {hasText(EVENT_DATA.eventSubtitle) && (
+          <p className="mt-3 max-w-md text-balance text-xs font-medium tracking-[0.08em] text-[#F5F1EC]/90 [text-shadow:0_2px_10px_rgba(10,7,5,0.95)] sm:text-sm">
+            {EVENT_DATA.eventSubtitle}
+          </p>
+        )}
+
         {/* 中央：ハイライト再生の大きなボタン */}
         <div className="mt-8 flex w-full max-w-sm flex-col items-center gap-3 sm:mt-10">
           <button
